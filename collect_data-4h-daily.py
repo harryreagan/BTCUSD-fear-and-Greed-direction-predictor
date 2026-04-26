@@ -25,7 +25,7 @@ url = "https://api.alternative.me/fng/?limit=100&format=json"
 response = requests.get(url)
 data = response.json()["data"]
 fear_df = pd.DataFrame(data)
-fear_df['timestamp'] = pd.to_datetime(fear_df['timestamp'], unit='s')
+fear_df['timestamp'] = pd.to_datetime(fear_df['timestamp'].astype(int), unit='s')
 fear_df['value'] = fear_df['value'].astype(int)
 
 df_combined["date"] = df_combined["timestamp"].dt.date
